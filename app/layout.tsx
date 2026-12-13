@@ -1,16 +1,13 @@
-
 import type { Metadata } from "next"
-import {
-  Geist,
-  Geist_Mono,
-  Instrument_Serif,
-} from "next/font/google"
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import { Toaster } from "sonner"
 
 import "./globals.css"
 
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
+import { AuthProvider } from "@/lib/auth-provider"
 import { cn } from "@/lib/utils"
 
 const geist = Geist({
@@ -31,13 +28,37 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 })
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Tutor Point — Find the right tutor",
-    template: "%s · Tutor Point",
+    default: "MentorLagbe — Find your ideal tutor or mentorship batch",
+    template: "%s · MentorLagbe",
   },
   description:
-    "1:1 tutoring for every subject and level. Browse 40+ subjects, compare verified tutors and book a session that fits your schedule.",
+    "MentorLagbe connects students with verified tutors for subject-wise batches and one-to-one mentorship. Browse approved tuitions, apply in minutes and manage everything from one dashboard.",
+  keywords: [
+    "tuition",
+    "tutor",
+    "mentorship",
+    "Bangladesh",
+    "HSC",
+    "IELTS",
+    "online tuition",
+  ],
+  openGraph: {
+    title: "MentorLagbe — Smart tuition and mentorship platform",
+    description:
+      "Verified tutors, approved tuition batches and a simple application flow for students across Bangladesh.",
+    type: "website",
+    siteName: "MentorLagbe",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MentorLagbe",
+    description: "Find the right tutor or mentorship batch, faster.",
+  },
 }
 
 export default function RootLayout({
@@ -59,15 +80,14 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <div className="flex min-h-svh flex-col">
-            <SiteHeader />
-
-            <div className="flex-1">
-              {children}
+          <AuthProvider>
+            <div className="flex min-h-svh flex-col">
+              <SiteHeader />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
             </div>
-
-            <SiteFooter />
-          </div>
+            <Toaster position="top-center" richColors closeButton />
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
