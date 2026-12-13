@@ -1,125 +1,143 @@
 import Link from "next/link"
-import { GraduationCapIcon } from "lucide-react"
+import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react"
 
+import { Logo } from "@/components/logo"
 import { NewsletterForm } from "@/components/newsletter-form"
 
 const columns = [
   {
     title: "Explore",
     links: [
-      { label: "Find a tutor", href: "/find-a-tutor" },
-      { label: "Subjects", href: "/subjects" },
-      { label: "Fit test", href: "/fit" },
+      { label: "Browse tuitions", href: "/tuitions" },
+      { label: "Pro plans", href: "/pricing" },
       { label: "How it works", href: "/how-it-works" },
-      { label: "Reviews", href: "/reviews" },
+      { label: "Create an account", href: "/sign-up" },
+      { label: "Sign in", href: "/sign-in" },
     ],
   },
   {
-    title: "Company",
+    title: "For tutors",
     links: [
-      { label: "About us", href: "/how-it-works" },
-      { label: "Become a tutor", href: "mailto:hello@tutorpoint.com?subject=Become%20a%20tutor" },
-      { label: "Careers", href: "mailto:hello@tutorpoint.com?subject=Careers" },
-      { label: "Blog", href: "/how-it-works" },
+      { label: "Post a tuition", href: "/dashboard/tutor/post-tuition" },
+      { label: "Manage applicants", href: "/dashboard/tutor/applicants" },
+      { label: "Tutor dashboard", href: "/dashboard/tutor" },
+      { label: "Pro tutor plan", href: "/pricing" },
     ],
   },
   {
-    title: "Support",
+    title: "For students",
     links: [
-      { label: "Help center", href: "mailto:hello@tutorpoint.com?subject=Help" },
-      { label: "Contact", href: "mailto:hello@tutorpoint.com" },
-      { label: "Safety", href: "/how-it-works" },
-      { label: "Privacy", href: "/how-it-works" },
-      { label: "Terms", href: "/how-it-works" },
+      { label: "Find a batch", href: "/tuitions" },
+      { label: "My applications", href: "/dashboard/student/my-applications" },
+      { label: "Saved tuitions", href: "/dashboard/student/saved" },
+      { label: "Student dashboard", href: "/dashboard/student" },
     ],
   },
 ]
 
+function XLogo({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z" />
+    </svg>
+  )
+}
+
 const socials = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "YouTube", href: "https://youtube.com" },
+  { label: "MentorLagbe on X", href: "https://x.com", icon: XLogo },
+  {
+    label: "MentorLagbe on Facebook",
+    href: "https://facebook.com",
+    icon: (props: { className?: string }) => (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={props.className} fill="currentColor">
+        <path d="M13.5 21v-7.5h2.7l.4-3.1h-3.1V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6v3.1h2.7V21h3.2Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "MentorLagbe on LinkedIn",
+    href: "https://linkedin.com",
+    icon: (props: { className?: string }) => (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={props.className} fill="currentColor">
+        <path d="M6.94 8.5H3.56V21h3.38V8.5ZM5.25 3A1.97 1.97 0 0 0 3.28 5a1.98 1.98 0 1 0 3.94 0A1.97 1.97 0 0 0 5.25 3ZM21 13.9c0-3.4-1.8-5-4.2-5a3.6 3.6 0 0 0-3.3 1.8V8.5H10.1V21h3.4v-6.6c0-1.6.8-2.6 2.1-2.6s2 .9 2 2.6V21H21v-7.1Z" />
+      </svg>
+    ),
+  },
 ]
 
 function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-border/60">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-56 left-1/2 -z-10 size-[36rem] -translate-x-1/2 rounded-full bg-brand/6 blur-3xl"
-      />
-
-      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1.5fr] lg:gap-20">
-          <div className="max-w-sm">
-            <Link
-              href="/"
-              aria-label="Tutor Point — home"
-              className="inline-flex items-center gap-2.5"
-            >
-              <span className="flex size-9 items-center justify-center rounded-xl bg-brand text-brand-foreground shadow-sm shadow-brand/30">
-                <GraduationCapIcon
-                  className="size-5"
-                  strokeWidth={2.25}
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="font-heading text-xl tracking-tight">
-                Tutor Point
-              </span>
-            </Link>
-
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              One-on-one tutoring with people who notice the “oh — now I get it”
-              moment as much as you do.
+    <footer className="mt-24 border-t border-border/60 bg-card/40">
+      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-[1.25fr_2fr]">
+          <div>
+            <Logo />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              MentorLagbe connects students with verified tutors across Bangladesh and beyond —
+              subject-wise batches, one-to-one mentorship and a calm, human booking experience.
             </p>
 
             <NewsletterForm />
+
+            <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
+              <li className="flex items-center gap-2.5">
+                <MailIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />
+                <a className="hover:text-foreground" href="mailto:hello@mentorlagbe.com">
+                  hello@mentorlagbe.com
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <PhoneIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />
+                <a className="hover:text-foreground" href="tel:+8801700000000">
+                  +880 1700-000000
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MapPinIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />
+                Dhanmondi, Dhaka, Bangladesh
+              </li>
+            </ul>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-3">
             {columns.map((column) => (
-              <div key={column.title}>
-                <h2 className="text-[0.68rem] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-                  {column.title}
-                </h2>
-                <ul className="mt-4 space-y-2.5">
+              <nav key={column.title} aria-label={column.title}>
+                <h2 className="font-heading text-base">{column.title}</h2>
+                <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-foreground/80 transition-colors hover:text-brand"
-                      >
+                      <Link href={link.href} className="transition-colors hover:text-foreground">
                         {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             ))}
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-6 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-foreground">
-            © 2026 Tutor Point. Built for curious minds.
+            © {new Date().getFullYear()} MentorLagbe. Built for students who deserve the right
+            mentor.
           </p>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <div className="flex items-center gap-4">
-              {socials.map((social) => (
-                <Link
-                  key={social.label}
+          <ul className="flex items-center gap-2">
+            {socials.map((social) => (
+              <li key={social.label}>
+                <a
                   href={social.href}
-                  className="text-xs text-muted-foreground transition-colors hover:text-brand"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={social.label}
+                  className="grid size-9 place-items-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
                 >
-                  {social.label}
-                </Link>
-              ))}
-            </div>
-            <span className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
-            <span className="text-xs text-muted-foreground">English (US)</span>
-          </div>
+                  <social.icon className="size-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
