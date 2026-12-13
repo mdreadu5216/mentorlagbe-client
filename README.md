@@ -40,6 +40,17 @@ npm run dev            # http://localhost:3000
 - `/api/:path*` → `${API_URL}/api/:path*`
 - `/uploads/:path*` → `${API_URL}/uploads/:path*`
 
+## Live URLs
+
+| Target | URL |
+| --- | --- |
+| Local client | http://localhost:3000 |
+| Local API | http://localhost:5000 |
+| Production client | _Add the deployed Vercel URL here_ |
+| Production API | _Add the deployed Render / Railway URL here_ |
+
+The client is ready for Vercel: set `API_URL` to the public API origin and `NEXT_PUBLIC_SITE_URL` to the public client origin. On the server, point `CLIENT_URL` and `BETTER_AUTH_URL` at the deployed client origin, then add the API `/api/stripe/webhook` endpoint to Stripe.
+
 ## Demo accounts
 
 | Role | Email | Password |
@@ -49,6 +60,19 @@ npm run dev            # http://localhost:3000
 | Student | `maliha.chowdhury@example.com` | `Password@123` |
 
 All seeded tutors and students share `Password@123`. See the server README for the full list.
+
+## Key features
+
+- **Role-based accounts** — student/tutor sign-up, admin-created admins, role badges and guarded dashboards.
+- **Admin-approved catalogue** — only approved and active tuitions reach the public site.
+- **Server-side discovery** — keyword search, subject/class/mode filters, sorting and MongoDB pagination.
+- **Applications** — students apply with phone, schedule and note; duplicate applications are blocked; tutors accept or decline.
+- **Bookmarks** — saved batches with the free plan capped at five.
+- **Reviews** — accepted students leave a 1–5 star rating and feedback.
+- **Pro plans** — Stripe Checkout ($15 tutor / $10 student) with webhook/session sync, plus a demo upgrade when no Stripe key is configured.
+- **Uploads** — banner and avatar files go to ImgBB, or local storage in demo mode.
+- **Moderation** — admins approve/reject posts, change roles and review revenue.
+- **Polish** — responsive layout, equal-height cards, dark/light theme, skeleton loading, 404/error pages and sonner toasts.
 
 ## Pages
 
@@ -92,6 +116,19 @@ When the server has no Stripe or ImgBB keys:
 | `npm run lint` | ESLint (includes React Compiler rules) |
 | `npm run typecheck` | `tsc --noEmit` |
 | `node scripts/generate-banners.mjs` | Regenerate the 14 SVG tuition banners in `public/tuitions/` |
+
+## Packages used
+
+| Package | Why |
+| --- | --- |
+| `next`, `react`, `react-dom` | App Router, server components and the client runtime |
+| `better-auth` | Email/password sessions against the Express BetterAuth handler |
+| `tailwindcss`, `tw-animate-css` | Design tokens, dark mode and animations |
+| `@base-ui/react`, `class-variance-authority`, `cn` | Accessible primitives and class composition |
+| `lucide-react` | Icon set |
+| `sonner` | Toast notifications for every form and mutation |
+| `next-themes` | Dark/light theme switching |
+| `mongodb`, `express`, `stripe` (server app) | MongoDB driver, REST API and Checkout sessions |
 
 ## Structure
 
