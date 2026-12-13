@@ -1,17 +1,23 @@
+"use client"
+
 import { inferAdditionalFields } from "better-auth/client/plugins"
 import { createAuthClient } from "better-auth/react"
 
-import type { auth } from "@/lib/auth"
-
 /**
- * Same-origin client: no `baseURL` needed, so it works in the browser without
- * exposing server-only env vars through a NEXT_PUBLIC_ prefix.
- *
- * `inferAdditionalFields` teaches the client about the custom `role` field
- * declared in `lib/auth.ts` (type-only import, erased at build time).
+ * Same-origin BetterAuth client. The Next.js rewrite proxies `/api/auth/*` to
+ * the Express server, so no baseURL or cross-origin cookie setup is needed.
  */
 export const authClient = createAuthClient({
-  plugins: [inferAdditionalFields<typeof auth>()],
+  plugins: [
+    inferAdditionalFields({
+      user: {
+        role: { type: "string", required: false },
+        plan: { type: "string", required: false },
+        phone: { type: "string", required: false },
+        bio: { type: "string", required: false },
+      },
+    }),
+  ],
 })
 
 export const { signIn, signUp, signOut, useSession } = authClient
