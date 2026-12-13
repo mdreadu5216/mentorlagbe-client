@@ -1,7 +1,11 @@
+
 "use client"
 
 import * as React from "react"
-import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
+import {
+  ThemeProvider as NextThemesProvider,
+  useTheme,
+} from "next-themes"
 
 function ThemeProvider({
   children,
@@ -10,8 +14,8 @@ function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="dark"
+      enableSystem={false}
       disableTransitionOnChange
       {...props}
     >
@@ -28,9 +32,7 @@ function isTypingTarget(target: EventTarget | null) {
 
   return (
     target.isContentEditable ||
-    target.tagName === "INPUT" ||
-    target.tagName === "TEXTAREA" ||
-    target.tagName === "SELECT"
+    ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
   )
 }
 
@@ -39,7 +41,11 @@ function ThemeHotkey() {
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.repeat) {
+      if (
+        event.defaultPrevented ||
+        event.repeat ||
+        event.isComposing
+      ) {
         return
       }
 
@@ -47,7 +53,13 @@ function ThemeHotkey() {
         return
       }
 
-      if (event.key.toLowerCase() !== "d") {
+      // Safely check the keyboard key
+      const pressedKey =
+        typeof event.key === "string"
+          ? event.key.toLowerCase()
+          : ""
+
+      if (pressedKey !== "d") {
         return
       }
 
@@ -55,7 +67,9 @@ function ThemeHotkey() {
         return
       }
 
-      setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      setTheme(
+        resolvedTheme === "dark" ? "light" : "dark"
+      )
     }
 
     window.addEventListener("keydown", onKeyDown)
