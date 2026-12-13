@@ -12,6 +12,7 @@ import {
 } from "lucide-react"
 
 import { StatusBadge } from "@/components/status-badge"
+import { Stars } from "@/components/stars"
 import { TuitionActions } from "@/components/tuition/tuition-actions"
 import { UserAvatar } from "@/components/user-avatar"
 import { serverRequest } from "@/lib/api"
@@ -161,6 +162,45 @@ export default async function TuitionDetailsPage({ params }: { params: Params })
                 </a>
               </div>
             </div>
+          </section>
+
+          <section className="mt-10">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-heading text-2xl">Student feedback</h2>
+              {tuition.rating.count > 0 ? (
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Stars rating={tuition.rating.average} />
+                  {tuition.rating.average.toFixed(1)} from {tuition.rating.count} review
+                  {tuition.rating.count === 1 ? "" : "s"}
+                </p>
+              ) : null}
+            </div>
+
+            {tuition.reviews.length > 0 ? (
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {tuition.reviews.map((review) => (
+                  <li
+                    key={review.id}
+                    className="rounded-2xl border border-border/70 bg-card/60 p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-medium">{review.studentName}</p>
+                      <Stars rating={review.rating} starClassName="size-3.5" />
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {review.feedback}
+                    </p>
+                    <p className="mt-2 text-[0.68rem] text-muted-foreground">
+                      {formatDate(review.createdAt)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 rounded-2xl border border-dashed border-border/70 bg-card/40 px-4 py-5 text-sm text-muted-foreground">
+                Accepted students can leave a rating here after their first weeks.
+              </p>
+            )}
           </section>
         </div>
 

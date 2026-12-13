@@ -38,6 +38,8 @@ export type Tuition = {
 export type TuitionDetail = Tuition & {
   alreadyApplied: boolean
   isSaved: boolean
+  rating: { average: number; count: number }
+  reviews: Array<Review & { id: string; studentName: string }>
   tutor: {
     name: string
     image: string | null
