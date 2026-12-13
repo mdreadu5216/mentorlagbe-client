@@ -1,13 +1,10 @@
-import type { Metadata } from "next"
-
 import { AuthShell } from "@/components/auth/auth-shell"
 import { SignUpForm } from "@/components/auth/sign-up-form"
 
-export const metadata: Metadata = {
-  title: "Create your account",
+export const metadata = {
+  title: "Sign up",
   description:
-    "Create a free Tutor Point account to save tutors, book free intro calls and keep every lesson note in one place.",
-  robots: { index: false, follow: true },
+    "Create a free MentorLagbe account as a student or tutor and start browsing approved tuition batches.",
 }
 
 export default function SignUpPage() {

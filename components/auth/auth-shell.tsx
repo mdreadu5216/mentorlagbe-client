@@ -1,13 +1,12 @@
 import Link from "next/link"
 import {
   BadgeCheckIcon,
-  CalendarCheckIcon,
+  BookOpenCheckIcon,
+  ShieldCheckIcon,
   StarIcon,
   UsersIcon,
 } from "lucide-react"
 
-import { TutorPhoto } from "@/components/tutor-photo"
-import { tutors } from "@/lib/tutors"
 import { cn } from "@/lib/utils"
 
 type AuthMode = "sign-in" | "sign-up"
@@ -34,30 +33,30 @@ const copy: Record<
     eyebrow: "Welcome back",
     title: (
       <>
-        Pick up right where you{" "}
-        <span className="text-brand italic">left off</span>.
+        Your batches are waiting,{" "}
+        <span className="text-brand italic">pick up where you left off</span>.
       </>
     ),
     description:
-      "Your tutors, lesson notes and upcoming calls are all in one place. Sign in and your next session is two clicks away.",
-    cardTitle: "Sign in to your account",
-    cardDescription: "Use the email you booked your first lesson with.",
-    switchPrompt: "New to Tutor Point?",
-    switchLabel: "Sign up",
+      "Sign in to review applications, manage tuition posts or keep an eye on your saved batches.",
+    cardTitle: "Sign in to MentorLagbe",
+    cardDescription: "Use the email you signed up with.",
+    switchPrompt: "New to MentorLagbe?",
+    switchLabel: "Create an account",
     switchHref: "/sign-up",
   },
   "sign-up": {
-    eyebrow: "Join Tutor Point",
+    eyebrow: "Join MentorLagbe",
     title: (
       <>
-        Your first lesson is{" "}
-        <span className="text-brand italic">closer</span> than you think.
+        Find the mentor who{" "}
+        <span className="text-brand italic">changes everything</span>.
       </>
     ),
     description:
-      "Create a free account to save tutors, keep every lesson note together and book intro calls without chasing emails.",
-    cardTitle: "Sign up for Tutor Point",
-    cardDescription: "Free to join. No card until you book a lesson.",
+      "Create a free account as a student or tutor. Browse approved batches, apply with your schedule and track everything from one dashboard.",
+    cardTitle: "Create your free account",
+    cardDescription: "Free plan included. No card required.",
     switchPrompt: "Already have an account?",
     switchLabel: "Sign in",
     switchHref: "/sign-in",
@@ -66,29 +65,23 @@ const copy: Record<
 
 const benefits = [
   {
-    icon: BadgeCheckIcon,
-    title: "Verified tutors only",
-    description: "Interviewed, subject-tested and reviewed by learners.",
+    icon: ShieldCheckIcon,
+    title: "Admin-approved listings",
+    description: "Every tuition post is reviewed before it becomes public.",
   },
   {
-    icon: CalendarCheckIcon,
-    title: "Free 20-minute intro",
-    description: "Meet a tutor before you spend anything at all.",
+    icon: BookOpenCheckIcon,
+    title: "Everything in one dashboard",
+    description: "Applications, applicants, saved batches and profile in one place.",
   },
   {
     icon: UsersIcon,
-    title: "Switch anytime",
-    description: "Your schedule and your notes follow you, not the tutor.",
+    title: "Students and tutors, connected",
+    description: "Role-aware pages so you only see the tools you need.",
   },
 ]
 
-function AuthShell({
-  mode,
-  children,
-}: {
-  mode: AuthMode
-  children: React.ReactNode
-}) {
+function AuthShell({ mode, children }: { mode: AuthMode; children: React.ReactNode }) {
   const text = copy[mode]
 
   return (
@@ -99,10 +92,10 @@ function AuthShell({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 -z-10 size-[28rem] rounded-full bg-brand/8 blur-[120px]"
+        className="pointer-events-none absolute -right-40 bottom-0 -z-10 size-[28rem] rounded-full bg-amber-400/10 blur-[120px]"
       />
 
-      <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 pt-10 pb-20 sm:px-6 lg:grid-cols-[1fr_minmax(0,25.5rem)] lg:items-center lg:gap-14 lg:px-8 lg:pt-16 lg:pb-24">
+      <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 pt-10 pb-20 sm:px-6 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-center lg:gap-14 lg:px-8 lg:pt-16 lg:pb-24">
         <aside className="relative hidden overflow-hidden rounded-[2rem] border border-border/70 bg-card/60 p-8 lg:flex lg:flex-col lg:gap-8">
           <div
             aria-hidden="true"
@@ -118,37 +111,33 @@ function AuthShell({
               Trusted by 12,000+ learners
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground">
-              <StarIcon
-                className="size-3 fill-brand text-brand"
-                aria-hidden="true"
-              />
-              4.8 average rating
+              <StarIcon className="size-3 fill-brand text-brand" aria-hidden="true" />
+              4.9 average rating
             </span>
           </div>
 
           <div className="relative grid grid-cols-2 gap-3">
-            {tutors.slice(0, 2).map((tutor) => (
+            {[
+              { src: "/tutors/ayesha-rahman.jpg", name: "Ayesha Rahman", meta: "HSC maths · Pro tutor" },
+              { src: "/tutors/daniel-whitfield.jpg", name: "Daniel Whitfield", meta: "Web development" },
+            ].map((tutor) => (
               <figure
-                key={tutor.slug}
+                key={tutor.name}
                 className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-border/60 bg-brand/10"
               >
-                <TutorPhoto
-                  tutor={tutor}
-                  sizes="(max-width: 1024px) 40vw, 13rem"
-                  decorative
-                  className="transition-transform duration-500 group-hover:scale-[1.03]"
+                {/* eslint-disable-next-line @next/next/no-img-element -- local tutor portrait */}
+                <img
+                  src={tutor.src}
+                  alt=""
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.03_162)] via-[oklch(0.16_0.03_162)]/25 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 p-3">
-                  <p className="text-sm font-semibold text-white">
-                    {tutor.name}
-                  </p>
-                  <p className="mt-0.5 line-clamp-1 text-[0.7rem] text-white/70">
-                    ${tutor.price}/hr · {tutor.rating} rating
-                  </p>
+                  <p className="text-sm font-semibold text-white">{tutor.name}</p>
+                  <p className="mt-0.5 line-clamp-1 text-[0.7rem] text-white/70">{tutor.meta}</p>
                 </figcaption>
               </figure>
             ))}
@@ -212,12 +201,8 @@ function AuthShell({
               </nav>
 
               <div className="mt-6">
-                <h2 className="font-heading text-lg tracking-tight">
-                  {text.cardTitle}
-                </h2>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {text.cardDescription}
-                </p>
+                <h2 className="font-heading text-lg tracking-tight">{text.cardTitle}</h2>
+                <p className="mt-1 text-xs text-muted-foreground">{text.cardDescription}</p>
               </div>
 
               {children}
@@ -232,6 +217,11 @@ function AuthShell({
                 </Link>
               </p>
             </div>
+
+            <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+              <BadgeCheckIcon className="size-3.5 text-brand" aria-hidden="true" />
+              Sessions secured by BetterAuth
+            </p>
           </div>
         </div>
       </section>

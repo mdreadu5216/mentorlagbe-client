@@ -1,42 +1,43 @@
 "use client"
 
-import * as React from "react"
 import { useRouter } from "next/navigation"
+import { useState } from "react"
 import {
   ArrowRightIcon,
   BookOpenIcon,
   GraduationCapIcon,
   Loader2Icon,
 } from "lucide-react"
+import { toast } from "sonner"
 
 import { FormField, PasswordField } from "@/components/auth/form-field"
-import { buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
-import { cn } from "@/lib/utils"
+import { useAuth } from "@/lib/auth-provider"
 
 const roles = [
   {
     value: "student",
     label: "Student",
-    description: "Book lessons and track progress",
+    description: "Browse batches, apply and track progress",
     icon: GraduationCapIcon,
   },
   {
     value: "tutor",
     label: "Tutor",
-    description: "Teach students and manage bookings",
+    description: "Post tuitions and manage applicants",
     icon: BookOpenIcon,
   },
 ] as const
 
-function SignUpForm() {
+export function SignUpForm() {
   const router = useRouter()
-  const [pending, setPending] = React.useState(false)
-  const [error, setError] = React.useState<string | null>(null)
+  const { refresh } = useAuth()
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setError(null)
 
     const formData = new FormData(event.currentTarget)
     const name = String(formData.get("name") ?? "").trim()
@@ -46,8 +47,13 @@ function SignUpForm() {
     const role = formData.get("role") === "tutor" ? "tutor" : "student"
     const acceptedTerms = formData.get("terms") === "accepted"
 
-    if (!name || !email || !password) {
-      setError("Please fill in every field before continuing.")
+    if (name.length < 2) {
+      setError("Please enter your full name.")
+      return
+    }
+
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters.")
       return
     }
 
@@ -57,36 +63,37 @@ function SignUpForm() {
     }
 
     if (!acceptedTerms) {
-      setError("Please accept the terms of service to create an account.")
+      setError("Please accept the terms to continue.")
       return
     }
 
     setPending(true)
+    setError(null)
 
-    try {
-      const { error: signUpError } = await authClient.signUp.email({
-        name,
-        email,
-        password,
-        role,
-        callbackURL: "/dashboard",
-      })
+    const { error: authError } = await authClient.signUp.email({
+      name,
+      email,
+      password,
+      role,
+      callbackURL: "/dashboard",
+    })
 
-      if (signUpError) {
-        setPending(false)
-        setError(
-          signUpError.message ??
-            "We could not create your account. Please try again."
-        )
-        return
-      }
-
-      router.push("/dashboard")
-      router.refresh()
-    } catch {
+    if (authError) {
+      const message =
+        authError.status === 422 || authError.message?.toLowerCase().includes("exists")
+          ? "An account with this email already exists. Try signing in instead."
+          : authError.message || "Could not create your account."
+      setError(message)
+      toast.error(message)
       setPending(false)
-      setError("Something went wrong. Check your connection and try again.")
+      return
     }
+
+    const user = await refresh(true)
+    toast.success(`Welcome to MentorLagbe${user ? `, ${user.name.split(" ")[0]}` : ""}!`)
+
+    router.push("/dashboard")
+    router.refresh()
   }
 
   return (
@@ -122,94 +129,85 @@ function SignUpForm() {
       <FormField
         id="sign-up-name"
         name="name"
-        type="text"
         label="Full name"
-        placeholder="Ayesha Rahman"
         autoComplete="name"
-        disabled={pending}
+        placeholder="Ayesha Rahman"
         required
+        minLength={2}
+        disabled={pending}
       />
 
       <FormField
         id="sign-up-email"
         name="email"
-        type="email"
         label="Email"
-        placeholder="you@example.com"
+        type="email"
         autoComplete="email"
-        disabled={pending}
+        placeholder="you@example.com"
         required
+        disabled={pending}
       />
 
       <PasswordField
         id="sign-up-password"
         name="password"
         label="Password"
-        placeholder="At least 8 characters"
         autoComplete="new-password"
+        placeholder="At least 8 characters"
+        required
         minLength={8}
         disabled={pending}
-        required
       />
 
       <PasswordField
-        id="sign-up-confirm-password"
+        id="sign-up-confirm"
         name="confirmPassword"
         label="Confirm password"
-        placeholder="Repeat your password"
         autoComplete="new-password"
+        placeholder="Repeat your password"
+        required
         minLength={8}
         disabled={pending}
-        required
       />
 
-      <label className="flex cursor-pointer items-start gap-2 text-xs leading-relaxed text-muted-foreground select-none">
-        <input
-          type="checkbox"
-          name="terms"
-          value="accepted"
-          disabled={pending}
-          required
-          className="mt-0.5 size-4 shrink-0 rounded border-border accent-brand"
-        />
-        I agree to the Tutor Point terms of service and privacy policy.
-      </label>
+      <div className="space-y-1.5">
+        <label className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+          <input
+            type="checkbox"
+            name="terms"
+            value="accepted"
+            required
+            disabled={pending}
+            className="mt-0.5 size-3.5 shrink-0 rounded border-border accent-[var(--brand)]"
+          />
+          <span>
+            I agree to the MentorLagbe terms of service and privacy policy, and I confirm the
+            details above are correct.
+          </span>
+        </label>
+      </div>
 
       {error ? (
         <p
           role="alert"
-          className="rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-xs leading-relaxed text-destructive"
+          className="rounded-xl border border-destructive/30 bg-destructive/8 px-3 py-2 text-xs text-destructive"
         >
           {error}
         </p>
       ) : null}
 
-      <button
+      <Button
         type="submit"
         disabled={pending}
-        aria-busy={pending}
-        className={cn(
-          buttonVariants(),
-          "group mt-2 h-11 w-full gap-1.5 rounded-full bg-brand px-5 text-sm font-semibold text-brand-foreground shadow-sm shadow-brand/30 hover:bg-brand/85"
-        )}
+        className="h-11 w-full gap-2 rounded-xl text-sm font-medium"
       >
         {pending ? (
-          <>
-            <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
-            Creating your account…
-          </>
+          <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
         ) : (
-          <>
-            Sign up
-            <ArrowRightIcon
-              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </>
+          <ArrowRightIcon className="size-4" aria-hidden="true" />
         )}
-      </button>
+        {pending ? "Creating account…" : "Create free account"}
+      </Button>
     </form>
   )
 }
-
-export { SignUpForm }

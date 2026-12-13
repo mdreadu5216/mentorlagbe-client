@@ -1,58 +1,54 @@
 "use client"
 
-import * as React from "react"
 import { useRouter } from "next/navigation"
+import { useState } from "react"
 import { ArrowRightIcon, Loader2Icon } from "lucide-react"
+import { toast } from "sonner"
 
 import { FormField, PasswordField } from "@/components/auth/form-field"
-import { buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
-import { cn } from "@/lib/utils"
+import { useAuth } from "@/lib/auth-provider"
 
-function SignInForm() {
+export function SignInForm() {
   const router = useRouter()
-  const [pending, setPending] = React.useState(false)
-  const [error, setError] = React.useState<string | null>(null)
+  const { refresh } = useAuth()
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setError(null)
 
     const formData = new FormData(event.currentTarget)
     const email = String(formData.get("email") ?? "").trim()
     const password = String(formData.get("password") ?? "")
-    const rememberMe = formData.get("remember") === "true"
 
-    if (!email || !password) {
-      setError("Enter your email and password to continue.")
+    setPending(true)
+    setError(null)
+
+    const { error: authError } = await authClient.signIn.email({
+      email,
+      password,
+      rememberMe: true,
+    })
+
+    if (authError) {
+      const message =
+        authError.status === 401
+          ? "Incorrect email or password. Please try again."
+          : authError.message || "Could not sign you in."
+      setError(message)
+      toast.error(message)
+      setPending(false)
       return
     }
 
-    setPending(true)
+    const user = await refresh(true)
+    toast.success(`Welcome back${user ? `, ${user.name.split(" ")[0]}` : ""}!`)
 
-    try {
-      const { error: signInError } = await authClient.signIn.email({
-        email,
-        password,
-        rememberMe,
-        callbackURL: "/dashboard",
-      })
-
-      if (signInError) {
-        setPending(false)
-        setError(
-          signInError.message ??
-            "Those details did not match. Check your email and password."
-        )
-        return
-      }
-
-      router.push("/dashboard")
-      router.refresh()
-    } catch {
-      setPending(false)
-      setError("Something went wrong. Check your connection and try again.")
-    }
+    const next = new URLSearchParams(window.location.search).get("next")
+    router.push(next && next.startsWith("/") ? next : "/dashboard")
+    router.refresh()
   }
 
   return (
@@ -60,70 +56,46 @@ function SignInForm() {
       <FormField
         id="sign-in-email"
         name="email"
-        type="email"
         label="Email"
-        placeholder="you@example.com"
+        type="email"
         autoComplete="email"
-        disabled={pending}
+        placeholder="you@example.com"
         required
+        disabled={pending}
       />
 
       <PasswordField
         id="sign-in-password"
         name="password"
         label="Password"
-        placeholder="Your password"
         autoComplete="current-password"
-        disabled={pending}
+        placeholder="Your password"
         required
+        minLength={8}
+        disabled={pending}
       />
-
-      <label className="flex w-fit cursor-pointer items-center gap-2 text-xs text-muted-foreground select-none">
-        <input
-          type="checkbox"
-          name="remember"
-          value="true"
-          disabled={pending}
-          className="size-4 rounded border-border accent-brand"
-        />
-        Keep me signed in on this device
-      </label>
 
       {error ? (
         <p
           role="alert"
-          className="rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-xs leading-relaxed text-destructive"
+          className="rounded-xl border border-destructive/30 bg-destructive/8 px-3 py-2 text-xs text-destructive"
         >
           {error}
         </p>
       ) : null}
 
-      <button
+      <Button
         type="submit"
         disabled={pending}
-        aria-busy={pending}
-        className={cn(
-          buttonVariants(),
-          "group mt-2 h-11 w-full gap-1.5 rounded-full bg-brand px-5 text-sm font-semibold text-brand-foreground shadow-sm shadow-brand/30 hover:bg-brand/85"
-        )}
+        className="h-11 w-full gap-2 rounded-xl text-sm font-medium"
       >
         {pending ? (
-          <>
-            <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
-            Signing in…
-          </>
+          <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
         ) : (
-          <>
-            Sign in
-            <ArrowRightIcon
-              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </>
+          <ArrowRightIcon className="size-4" aria-hidden="true" />
         )}
-      </button>
+        {pending ? "Signing in…" : "Sign in"}
+      </Button>
     </form>
   )
 }
-
-export { SignInForm }
