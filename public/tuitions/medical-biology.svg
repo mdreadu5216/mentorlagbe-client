@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Biology tuition banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142C22" />
+      <stop offset="100%" stop-color="#3F8F62" />
+    </linearGradient>
+    <radialGradient id="glow" cx="18%" cy="18%" r="75%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#glow)" />
+  <g>
+      <circle cx="1020" cy="150" r="120" fill="none" stroke="#ffffff" stroke-opacity="0.30" stroke-width="1.4" />
+      <circle cx="1020" cy="150" r="194" fill="none" stroke="#ffffff" stroke-opacity="0.23" stroke-width="1.4" />
+      <circle cx="1020" cy="150" r="268" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.4" />
+  </g>
+  <g>
+      <circle cx="44" cy="275" r="1.1" fill="#ffffff" opacity="0.25" />
+      <circle cx="1000" cy="60" r="2.4" fill="#ffffff" opacity="0.22" />
+      <circle cx="319" cy="450" r="1.4" fill="#ffffff" opacity="0.19" />
+      <circle cx="833" cy="611" r="2.3" fill="#ffffff" opacity="0.40" />
+      <circle cx="958" cy="210" r="3.1" fill="#ffffff" opacity="0.13" />
+      <circle cx="9" cy="531" r="2.7" fill="#ffffff" opacity="0.26" />
+      <circle cx="934" cy="465" r="2.0" fill="#ffffff" opacity="0.17" />
+      <circle cx="462" cy="413" r="3.1" fill="#ffffff" opacity="0.43" />
+      <circle cx="271" cy="57" r="1.6" fill="#ffffff" opacity="0.17" />
+      <circle cx="270" cy="516" r="2.2" fill="#ffffff" opacity="0.43" />
+      <circle cx="400" cy="625" r="2.4" fill="#ffffff" opacity="0.35" />
+      <circle cx="825" cy="363" r="3.1" fill="#ffffff" opacity="0.45" />
+      <circle cx="1112" cy="528" r="2.1" fill="#ffffff" opacity="0.41" />
+      <circle cx="95" cy="247" r="2.6" fill="#ffffff" opacity="0.18" />
+      <circle cx="1147" cy="591" r="1.0" fill="#ffffff" opacity="0.42" />
+      <circle cx="767" cy="404" r="2.4" fill="#ffffff" opacity="0.19" />
+      <circle cx="940" cy="4" r="1.7" fill="#ffffff" opacity="0.43" />
+      <circle cx="383" cy="516" r="1.5" fill="#ffffff" opacity="0.20" />
+      <circle cx="1178" cy="112" r="1.4" fill="#ffffff" opacity="0.21" />
+      <circle cx="370" cy="393" r="2.0" fill="#ffffff" opacity="0.36" />
+      <circle cx="814" cy="194" r="3.0" fill="#ffffff" opacity="0.38" />
+      <circle cx="324" cy="485" r="3.0" fill="#ffffff" opacity="0.22" />
+      <circle cx="84" cy="36" r="1.9" fill="#ffffff" opacity="0.23" />
+      <circle cx="1008" cy="577" r="1.2" fill="#ffffff" opacity="0.28" />
+      <circle cx="368" cy="489" r="3.1" fill="#ffffff" opacity="0.23" />
+      <circle cx="95" cy="318" r="1.9" fill="#ffffff" opacity="0.16" />
+      <circle cx="1191" cy="493" r="2.4" fill="#ffffff" opacity="0.46" />
+      <circle cx="768" cy="474" r="2.6" fill="#ffffff" opacity="0.34" />
+      <circle cx="719" cy="521" r="2.6" fill="#ffffff" opacity="0.43" />
+      <circle cx="200" cy="622" r="2.0" fill="#ffffff" opacity="0.32" />
+      <circle cx="344" cy="180" r="1.5" fill="#ffffff" opacity="0.19" />
+      <circle cx="681" cy="313" r="3.1" fill="#ffffff" opacity="0.13" />
+      <circle cx="95" cy="256" r="2.9" fill="#ffffff" opacity="0.12" />
+      <circle cx="724" cy="244" r="3.1" fill="#ffffff" opacity="0.41" />
+  </g>
+  <path d="M0 520 C 220 440 420 620 660 540 C 880 466 1010 560 1200 500 L1200 675 L0 675 Z" fill="#000000" opacity="0.18" />
+
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#ffffff">
+    <text x="84" y="150" font-size="26" letter-spacing="6" opacity="0.72">MENTORLAGBE</text>
+    <text x="84" y="330" font-size="86" font-weight="400">Biology</text>
+    <text x="84" y="392" font-family="Verdana, Geneva, sans-serif" font-size="24" letter-spacing="3" opacity="0.82">ADMISSION · OFFLINE</text>
+  </g>
+  <g transform="translate(84 470)">
+    <rect width="146" height="4" rx="2" fill="#ffffff" opacity="0.55" />
+  </g>
+</svg>
