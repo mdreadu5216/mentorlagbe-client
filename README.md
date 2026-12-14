@@ -22,10 +22,17 @@ npm run seed
 npm run dev
 
 # 2) start the client
-cd ../tutorpoint-client
+cd ../mentorlagbe-client
 cp .env.example .env.local
 npm install
 npm run dev            # http://localhost:3000
+```
+
+Production mode:
+
+```bash
+cd ../mentorlagbe-server && npm run build && node dist/index.js
+cd ../mentorlagbe-client && npm run build && npm run start
 ```
 
 ## Environment
